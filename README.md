@@ -8,6 +8,8 @@ A local monitoring stack with **Prometheus**, **Grafana**, **Node Exporter**, **
 monitoring-infrastructure/
 ├── docker-compose.yml              # All services
 ├── monitoring.sh                   # Start, stop, restart and check the stack
+├── VERSION                         # Current version
+├── CHANGELOG.md                    # Changes in each release
 ├── prometheus/
 │   └── prometheus.yml              # Scrape configuration
 ├── loki/
@@ -74,6 +76,7 @@ The script starts every service, waits until all of them are healthy, then print
 | `./monitoring.sh stop` | Stop all services. Data is kept. |
 | `./monitoring.sh restart` | Stop, then start |
 | `./monitoring.sh status` | Show container state and a health check of each service |
+| `./monitoring.sh version` | Show the stack's version |
 
 The script works from any folder, for example `~/Work/monitoring-infrastructure/monitoring.sh status`. `start` and `status` exit with code `1` if a service is unhealthy, so they can be used in other scripts. To wait longer on slow machines, run `STARTUP_TIMEOUT=300 ./monitoring.sh start`.
 

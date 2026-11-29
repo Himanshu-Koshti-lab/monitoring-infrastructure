@@ -2,7 +2,7 @@
 #
 # Start, stop and check the monitoring stack.
 #
-# Usage: ./monitoring.sh {start|stop|restart|status}
+# Usage: ./monitoring.sh {start|stop|restart|status|version}
 #
 # Data (metrics, logs, Grafana settings) is kept in Docker volumes and is
 # never deleted by this script.
@@ -40,6 +40,7 @@ Commands:
   stop      Stop all services (data is kept)
   restart   Stop, then start
   status    Show container state and health of each service
+  version   Show the version of this stack
 
 Environment:
   STARTUP_TIMEOUT   Seconds 'start' waits for services (default: 120)
@@ -136,6 +137,7 @@ case "${1:-}" in
   stop)    cmd_stop ;;
   restart) cmd_stop; echo; cmd_start ;;
   status)  cmd_status ;;
+  version|-v|--version) echo "monitoring-infrastructure $(cat VERSION 2>/dev/null || echo unknown)" ;;
   -h|--help|help) usage ;;
   "")      usage; exit 1 ;;
   *)       echo "Unknown command: $1" >&2; echo; usage; exit 1 ;;
