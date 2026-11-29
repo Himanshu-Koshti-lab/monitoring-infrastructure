@@ -7,6 +7,9 @@ A local monitoring stack with **Prometheus**, **Grafana**, **Node Exporter**, **
 ```
 monitoring-infrastructure/
 ├── docker-compose.yml              # All services
+├── monitoring.sh                   # Start, stop, restart and check the stack
+├── VERSION                         # Current version
+├── CHANGELOG.md                    # Changes in each release
 ├── prometheus/
 │   └── prometheus.yml              # Scrape configuration
 ├── loki/
@@ -53,8 +56,31 @@ monitoring-infrastructure/
 ## Getting started
 
 ```bash
-docker compose up -d
+./monitoring.sh start
 ```
+
+The script starts every service, waits until all of them are healthy, then prints their URLs:
+
+```
+==> All services are up.
+  ✔ Grafana        http://localhost:3000
+  ✔ Prometheus     http://localhost:9090
+  ✔ Loki           http://localhost:3100
+  ✔ Alloy          http://localhost:12345
+  ✔ Node Exporter  http://localhost:9100/metrics
+```
+
+| Command | What it does |
+|---------|--------------|
+| `./monitoring.sh start` | Start all services and wait until they are healthy (up to 120s) |
+| `./monitoring.sh stop` | Stop all services. Data is kept. |
+| `./monitoring.sh restart` | Stop, then start |
+| `./monitoring.sh status` | Show container state and a health check of each service |
+| `./monitoring.sh version` | Show the stack's version |
+
+The script works from any folder, for example `~/Work/monitoring-infrastructure/monitoring.sh status`. `start` and `status` exit with code `1` if a service is unhealthy, so they can be used in other scripts. To wait longer on slow machines, run `STARTUP_TIMEOUT=300 ./monitoring.sh start`.
+
+Plain `docker compose up -d` and `docker compose stop` work too.
 
 | Service       | URL                    | Notes                        |
 |---------------|------------------------|------------------------------|
@@ -103,6 +129,7 @@ curl -X POST http://localhost:9090/-/reload
 **Stop the stack**
 
 ```bash
-docker compose down        # keep data
+./monitoring.sh stop       # stop containers, keep data
+docker compose down        # remove containers, keep data
 docker compose down -v     # also delete all metrics, logs and Grafana data
 ```
