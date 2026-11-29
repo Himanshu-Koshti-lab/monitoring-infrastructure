@@ -27,10 +27,14 @@ Prometheus **pulls** data, so your application never sends anything. It only has
 
 Then you tell Prometheus where the application is (see [Step 2](#step-2-map-the-producer-to-prometheus)).
 
+> **New app?** Follow the step-by-step [onboarding guide](onboarding.md) for Java and Node.js, covering both metrics and logs.
+
 ## Step 1: Expose metrics from your application
 
 - [Java (Spring Boot or plain Java)](java-application.md)
 - [Node.js (Express or plain Node)](node-application.md)
+
+For application **logs**, see [Logs with Loki](logs.md).
 
 ## Step 2: Map the producer to Prometheus
 
@@ -49,7 +53,7 @@ What to put in `targets` depends on where the application runs:
 
 | Application runs on… | Target to use | Notes |
 |----------------------|---------------|-------|
-| This machine, outside Docker | `host.docker.internal:<port>` | Already set up in `docker-compose.yml` with `extra_hosts`. The app must listen on `0.0.0.0`, not only `127.0.0.1`. |
+| This machine, outside Docker | `host.docker.internal:<port>` | Already set up in `docker-compose.yml` with `extra_hosts`. The app must listen on `0.0.0.0`, not only `127.0.0.1`, and the host firewall (for example ufw) must allow the port. See [Onboarding, step B.3](onboarding.md#b-app-runs-on-the-host). |
 | This machine, in a Docker container | `<container-name>:<port>` | Attach the container to the `monitoring-infrastructure_monitoring` network. |
 | Another machine | `<ip-or-hostname>:<port>` | That machine's firewall must allow connections from this one. |
 
@@ -72,6 +76,7 @@ curl -X POST http://localhost:9090/-/reload
 1. Open http://localhost:9090/targets. Your job should show **UP**.
 2. If it shows **DOWN**, the error text says why. The usual causes are:
    - `connection refused`: the app isn't listening on that port, or it listens only on `127.0.0.1`.
+   - `context deadline exceeded` for a host app: a firewall such as ufw is blocking Docker from reaching the host. See [Onboarding, step B.3](onboarding.md#b-app-runs-on-the-host).
    - `no such host`: the hostname is wrong, or the container isn't on the `monitoring` network.
    - `404`: `metrics_path` doesn't match the app's endpoint.
 3. Run a query in Prometheus, such as `up{job="orders-service"}`. A result of `1` means it's being collected.
