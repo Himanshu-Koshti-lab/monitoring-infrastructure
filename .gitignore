@@ -1,1 +1,5 @@
 .env
+
+# Local app log files read by Alloy
+app-logs/*
+!app-logs/.gitkeep

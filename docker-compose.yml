@@ -36,6 +36,41 @@ services:
     networks:
       - monitoring
 
+  loki:
+    image: grafana/loki:latest
+    container_name: loki
+    command:
+      - -config.file=/etc/loki/loki-config.yml
+    volumes:
+      - ./loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki_data:/loki
+    ports:
+      - "3100:3100"           # Apps can push logs here directly
+    restart: unless-stopped
+    networks:
+      - monitoring
+
+  alloy:
+    image: grafana/alloy:latest
+    container_name: alloy
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro   # Read container logs
+      - ${APP_LOG_DIR:-./app-logs}:/var/log/apps:ro    # Log files from apps on the host
+      - alloy_data:/var/lib/alloy/data                 # Remembers read positions across restarts
+    ports:
+      - "12345:12345"         # Alloy UI
+    depends_on:
+      - loki
+    restart: unless-stopped
+    networks:
+      - monitoring
+
   grafana:
     image: grafana/grafana:latest
     container_name: grafana
@@ -51,6 +86,7 @@ services:
       - "3000:3000"
     depends_on:
       - prometheus
+      - loki
     restart: unless-stopped
     networks:
       - monitoring
@@ -58,6 +94,8 @@ services:
 volumes:
   prometheus_data:
   grafana_data:
+  loki_data:
+  alloy_data:
 
 networks:
   monitoring:

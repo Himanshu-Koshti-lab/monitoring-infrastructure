@@ -1,0 +1,92 @@
+// Grafana Alloy: collects stdout/stderr of Docker containers on this host
+// and sends it to Loki.
+//
+// Opt-in: only containers with the label  monitoring.logs=true  are collected.
+// Every other container on the host is ignored.
+
+// Find running containers that opted in
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+
+  filter {
+    name   = "label"
+    values = ["monitoring.logs=true"]
+  }
+}
+
+// Turn Docker metadata into Loki labels
+discovery.relabel "containers" {
+  targets = []
+
+  // container="orders-service" (Docker prefixes names with "/")
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "container"
+  }
+
+  // service="orders-service" for Docker Compose services
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service"
+  }
+
+  // compose_project="monitoring-infrastructure"
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    target_label  = "compose_project"
+  }
+
+  // stream="stdout" or "stderr"
+  rule {
+    source_labels = ["__meta_docker_container_log_stream"]
+    target_label  = "stream"
+  }
+}
+
+// Read container logs
+loki.source.docker "containers" {
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.docker.containers.targets
+  relabel_rules = discovery.relabel.containers.rules
+  labels        = { source = "docker" }
+  forward_to    = [loki.write.default.receiver]
+}
+
+// ---------------------------------------------------------------------------
+// Log files from apps running directly on the host.
+// Each app writes to its own folder: app-logs/<app-name>/*.log
+// The folder name becomes the `app` label.
+// ---------------------------------------------------------------------------
+
+local.file_match "app_files" {
+  path_targets = [{"__path__" = "/var/log/apps/**/*.log"}]
+  sync_period  = "10s"
+}
+
+discovery.relabel "app_files" {
+  targets = local.file_match.app_files.targets
+
+  rule {
+    source_labels = ["__path__"]
+    regex         = "/var/log/apps/([^/]+)/.*"
+    target_label  = "app"
+  }
+
+  rule {
+    target_label = "source"
+    replacement  = "file"
+  }
+}
+
+loki.source.file "app_files" {
+  targets    = discovery.relabel.app_files.output
+  forward_to = [loki.write.default.receiver]
+}
+
+// Send to Loki
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
