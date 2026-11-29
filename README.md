@@ -14,9 +14,32 @@ monitoring-infrastructure/
 │   │   ├── datasources/            # Auto-adds Prometheus as a datasource
 │   │   └── dashboards/             # Tells Grafana where to load dashboards from
 │   └── dashboards/                 # Dashboard JSON files (auto-loaded)
-├── docs/                           # Guides for connecting Java and Node apps
+├── docs/                           # Guides for connecting Java and Node apps, screenshots
 └── README.md
 ```
+
+## Screenshots
+
+**Grafana: Node Overview dashboard**
+
+![Grafana Node Overview dashboard](docs/images/grafana-node-overview.png)
+
+**Prometheus: all scrape targets up**
+
+![Prometheus target health](docs/images/prometheus-targets.png)
+
+<details>
+<summary>More screenshots</summary>
+
+**Grafana: provisioned Prometheus data source**
+
+![Grafana Prometheus data source](docs/images/grafana-datasource.png)
+
+**Prometheus: CPU usage query**
+
+![Prometheus CPU query](docs/images/prometheus-query.png)
+
+</details>
 
 ## Getting started
 
