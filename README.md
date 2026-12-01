@@ -116,6 +116,8 @@ See [`docs/`](docs/README.md) for how to connect an application's metrics and lo
 - [Node.js (Express and plain Node)](docs/node-application.md)
 - [Logs with Loki](docs/logs.md)
 
+To run a Spring Boot or Node.js project on this stack together with [PGaas](https://github.com/Himanshu-Koshti-lab/PGaas) (database console) and [RPaaS](https://github.com/Himanshu-Koshti-lab/RPaaS) (releases and RFCs), see **[platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs)**, including its [port map](https://github.com/Himanshu-Koshti-lab/platform-docs/blob/main/docs/architecture.md#port-map-local).
+
 ## Common tasks
 
 **Add a scrape target** — add a job to `prometheus/prometheus.yml`, then reload without restarting:
