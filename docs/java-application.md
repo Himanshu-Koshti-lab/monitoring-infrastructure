@@ -1,6 +1,6 @@
 # Java Application
 
-This page shows how to make a Java application expose metrics for Prometheus. For how Prometheus finds the application, see [the overview](README.md).
+This page shows how to make a Java application expose metrics for Prometheus. For how Prometheus finds the application, see [the overview](connecting-apps.md).
 
 - **Spring Boot:** use Micrometer through Spring Boot Actuator. This is the easiest route.
 - **Plain Java:** use the official Prometheus Java client.

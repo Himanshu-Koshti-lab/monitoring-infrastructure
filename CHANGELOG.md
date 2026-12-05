@@ -3,6 +3,14 @@
 All notable changes to this project are listed here.
 This project uses [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
+## [Unreleased]
+
+### Changed
+- Docs reorganised. The README is now short: what the stack is, three screenshots, and how to run it. The rest moved
+  to `docs/`, one topic per page: `getting-started.md`, `configuration.md` (every setting, now including
+  `APP_LOG_DIR` and `STARTUP_TIMEOUT`), `operations.md` and `development.md`. The connecting-apps overview moved from
+  `docs/README.md` to `docs/connecting-apps.md`, and `docs/README.md` is now the index, grouped by audience.
+
 ## [1.2.0] - 2026-11-29
 
 ### Added

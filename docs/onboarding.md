@@ -299,7 +299,7 @@ Loki query for step 4:
 {app="orders-service"}         # App on the host (log file)
 ```
 
-If a step fails, see the troubleshooting sections in [the metrics overview](README.md#check-the-connection) and [Logs with Loki](logs.md#troubleshooting).
+If a step fails, see the troubleshooting sections in [the metrics overview](connecting-apps.md#check-the-connection) and [Logs with Loki](logs.md#troubleshooting).
 
 ---
 
