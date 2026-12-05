@@ -42,4 +42,4 @@ To monitor your own app, start with **[Onboarding a new application](docs/onboar
 | [Development](docs/development.md) | Repository layout, releasing |
 
 All pages: **[docs/](docs/README.md)** · Changes: [CHANGELOG.md](CHANGELOG.md) ·
-Running it with PGaas and RPaaS: [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs)
+Running it with PGaas and RPaaS: [platform-docs](https://github.com/Himanshu-Koshti-lab/platform-docs) ([how apps use the platforms, with charts](https://github.com/Himanshu-Koshti-lab/platform-docs/blob/main/docs/app-integration-flow.md))
