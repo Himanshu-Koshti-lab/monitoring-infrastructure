@@ -1,6 +1,6 @@
 # Node.js Application
 
-This page shows how to make a Node.js application expose metrics for Prometheus using [`prom-client`](https://github.com/siimon/prom-client). For how Prometheus finds the application, see [the overview](README.md).
+This page shows how to make a Node.js application expose metrics for Prometheus using [`prom-client`](https://github.com/siimon/prom-client). For how Prometheus finds the application, see [the overview](connecting-apps.md).
 
 ## 1. Install
 
