@@ -7,6 +7,7 @@ Start with the [README](../README.md) to run the stack. Each page below covers *
 | Page | Read it to… |
 |---|---|
 | [Getting started](getting-started.md) | start the stack and find each service |
+| [Kubernetes](kubernetes.md) | run it in the kind cluster, watching dev, qa and prod, and onboard an app there |
 
 ## Connecting your application
 

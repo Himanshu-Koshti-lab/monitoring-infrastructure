@@ -1,0 +1,15 @@
+# The monitoring stack in the dev environment: namespace infra-dev, next to PGaas and Red Skull. One stack per
+# cluster: it watches dev, qa and prod, so there is no qa or prod overlay.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: infra-dev
+resources:
+  - namespace.yaml
+  - ../../base
+patches:
+  # The cluster roles are bound to the service accounts in this namespace.
+  - target: {kind: ClusterRoleBinding}
+    patch: |-
+      - op: replace
+        path: /subjects/0/namespace
+        value: infra-dev

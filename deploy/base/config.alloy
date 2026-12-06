@@ -1,0 +1,70 @@
+// Grafana Alloy in Kubernetes (kind): one instance in infra-dev sends the logs of every pod, in every
+// namespace (dev, qa and prod), to Loki. The Docker Compose stack uses alloy/config.alloy instead.
+//
+// Logs are read through the Kubernetes API (like `kubectl logs`), so one Alloy is enough for the whole
+// cluster: no DaemonSet, no host paths, and the namespaces' network policies don't matter.
+//
+// Labels: namespace, pod, container, app, env (dev/qa/prod), group (infra/product), node.
+
+discovery.kubernetes "pods" {
+  role = "pod"
+}
+
+discovery.relabel "pods" {
+  targets = discovery.kubernetes.pods.targets
+
+  rule {
+    source_labels = ["__meta_kubernetes_pod_phase"]
+    regex         = "Pending|Succeeded|Failed|Unknown"
+    action        = "drop"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_namespace"]
+    target_label  = "namespace"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_name"]
+    target_label  = "pod"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_container_name"]
+    target_label  = "container"
+  }
+  // app: the label app.kubernetes.io/name, else app
+  rule {
+    source_labels = ["__meta_kubernetes_pod_label_app"]
+    target_label  = "app"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_name"]
+    regex         = "(.+)"
+    target_label  = "app"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_pod_node_name"]
+    target_label  = "node"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_namespace"]
+    regex         = "(.+)-(dev|qa|stage|prod)"
+    replacement   = "$2"
+    target_label  = "env"
+  }
+  rule {
+    source_labels = ["__meta_kubernetes_namespace"]
+    regex         = "(.+)-(dev|qa|stage|prod)"
+    replacement   = "$1"
+    target_label  = "group"
+  }
+}
+
+loki.source.kubernetes "pods" {
+  targets    = discovery.relabel.pods.output
+  forward_to = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
