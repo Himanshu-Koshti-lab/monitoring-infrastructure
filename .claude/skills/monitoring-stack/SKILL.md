@@ -101,6 +101,14 @@ Loki labels: `container`, `service`, `compose_project`, `stream`, `source` (`doc
 | No file logs | File must end in `.log` inside `app-logs/<app>/`; `docker exec alloy ls /var/log/apps/<app>`. |
 | Loki not ready | `curl localhost:3100/ready`, then `docker logs loki`. |
 
+## In Kubernetes (kind)
+
+One stack in `infra-dev` watches dev, qa and prod: `make deploy`, `make port-forward` (Grafana :8105, Prometheus
+:8106), `make status` (targets), `make grafana-password`. An app opts in with the pod annotations
+`prometheus.io/scrape: "true"`, `prometheus.io/port`, `prometheus.io/path`; logs and container CPU/memory need
+nothing. The NetworkPolicy `allow-monitoring` in each namespace lets Prometheus in. Labels: `namespace`, `pod`,
+`app`, `env`, `group`. Details: `docs/kubernetes.md`.
+
 ## Releasing a change
 
 The version is in `VERSION` (SemVer); every release gets an entry in `CHANGELOG.md` with the compare link at the bottom. Update both when a change adds or changes behaviour, and update `README.md` if the layout, commands or services change.

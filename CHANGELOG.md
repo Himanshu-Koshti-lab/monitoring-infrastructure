@@ -5,6 +5,19 @@ This project uses [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
+### Added
+- **Runs in Kubernetes (kind).** `make deploy` puts one stack in `infra-dev` that watches every environment: dev,
+  qa and prod. Manifests in `deploy/` (Kustomize), guide in `docs/kubernetes.md`.
+  - Logs of every pod through the Kubernetes API (one Alloy, no DaemonSet); CPU and memory of every container from
+    the kubelets (cAdvisor); node metrics from a Node Exporter DaemonSet.
+  - Apps opt in to metrics scraping with the pod annotations `prometheus.io/scrape`, `port` and `path`; no scrape
+    job to add.
+  - Every series and log line is labelled `namespace`, `pod`, `app`, `env` and `group`.
+  - New dashboard **Kubernetes apps**: memory and CPU by namespace and pod, HTTP rate, p95 latency and 5xx, JVM and
+    Node.js heap, database pool, and logs, filtered by environment, namespace and app.
+  - Grafana's admin password is generated into the Secret `grafana-admin` (`make grafana-password`).
+  - Images pinned: Prometheus v3.16.0, Grafana 13.3.2, Loki 3.7.11, Alloy v1.22.0, Node Exporter v1.13.1.
+
 ### Changed
 - Docs reorganised. The README is now short: what the stack is, three screenshots, and how to run it. The rest moved
   to `docs/`, one topic per page: `getting-started.md`, `configuration.md` (every setting, now including

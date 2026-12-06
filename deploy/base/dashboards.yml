@@ -1,0 +1,15 @@
+# Grafana dashboard folders in Kubernetes. (The Docker Compose stack uses grafana/provisioning/dashboards/.)
+apiVersion: 1
+providers:
+  - name: infrastructure
+    folder: Infrastructure
+    type: file
+    allowUiUpdates: true
+    updateIntervalSeconds: 30
+    options: {path: /var/lib/grafana/dashboards/infrastructure}
+  - name: kubernetes
+    folder: Kubernetes
+    type: file
+    allowUiUpdates: true
+    updateIntervalSeconds: 30
+    options: {path: /var/lib/grafana/dashboards/kubernetes}
