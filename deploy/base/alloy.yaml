@@ -56,6 +56,8 @@ spec:
         prometheus.io/port: "12345"
     spec:
       serviceAccountName: alloy
+      # The image runs as root; Alloy needs no privileges to read logs through the API.
+      securityContext: {runAsNonRoot: true, runAsUser: 473, runAsGroup: 473, fsGroup: 473}
       containers:
         - name: alloy
           image: grafana/alloy:v1.22.0
@@ -77,7 +79,7 @@ spec:
             capabilities: {drop: [ALL]}
           volumeMounts:
             - {name: config, mountPath: /etc/alloy}
-            - {name: data, mountPath: /var/lib/alloy/data}
+            - {name: data, mountPath: /var/lib/alloy}
             - {name: tmp, mountPath: /tmp}
       volumes:
         - name: config
