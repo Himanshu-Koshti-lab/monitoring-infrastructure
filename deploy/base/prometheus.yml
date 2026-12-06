@@ -8,11 +8,7 @@ global:
   evaluation_interval: 15s
 
 scrape_configs:
-  - job_name: prometheus
-    static_configs:
-      - targets: ["localhost:9090"]
-        labels: {namespace: infra-dev, app: prometheus, env: dev, group: infra}
-
+  # Prometheus itself, Loki, Grafana, Alloy and Node Exporter are found like any app: by their pod annotations.
   # Opt-in pods, in every namespace: an app sets these pod annotations (deploy/base of each app repo):
   #   prometheus.io/scrape: "true"
   #   prometheus.io/port:   "8080"
