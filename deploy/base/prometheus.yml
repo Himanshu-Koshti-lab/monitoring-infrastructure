@@ -46,6 +46,10 @@ scrape_configs:
         target_label: app
       - source_labels: [app]
         target_label: job
+      # Node Exporter: instance = the node's name (learn-worker), not the pod's IP.
+      - source_labels: [__meta_kubernetes_pod_label_app, __meta_kubernetes_pod_node_name]
+        regex: node-exporter;(.+)
+        target_label: instance
       - source_labels: [__meta_kubernetes_namespace]
         regex: (.+)-(dev|qa|stage|prod)
         replacement: $2

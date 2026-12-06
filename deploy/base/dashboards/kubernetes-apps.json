@@ -45,7 +45,7 @@
         "refresh": 2,
         "includeAll": true,
         "multi": true,
-        "allValue": ".*",
+        "allValue": ".+",
         "current": {
           "text": "All",
           "value": "$__all"
@@ -60,7 +60,7 @@
           "type": "prometheus",
           "uid": "prometheus"
         },
-        "query": "label_values(up{job=\"pods\", namespace=~\"$namespace\"}, app)",
+        "query": "label_values(up{job!=\"cadvisor\", namespace=~\"$namespace\"}, app)",
         "refresh": 2,
         "includeAll": true,
         "multi": true,
@@ -114,7 +114,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes"
+          "unit": "bytes",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
         },
         "overrides": []
       },
@@ -125,7 +129,7 @@
           ]
         },
         "graphMode": "area",
-        "colorMode": "value"
+        "colorMode": "none"
       },
       "targets": [
         {
@@ -156,7 +160,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "cores"
+          "unit": "cores",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
         },
         "overrides": []
       },
@@ -167,7 +175,7 @@
           ]
         },
         "graphMode": "area",
-        "colorMode": "value"
+        "colorMode": "none"
       },
       "targets": [
         {
@@ -198,7 +206,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "none"
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
         },
         "overrides": []
       },
@@ -209,7 +221,7 @@
           ]
         },
         "graphMode": "area",
-        "colorMode": "value"
+        "colorMode": "none"
       },
       "targets": [
         {
@@ -217,7 +229,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(up{job=\"pods\", env=~\"$env\", namespace=~\"$namespace\"})",
+          "expr": "sum(up{job!=\"cadvisor\", env=~\"$env\", namespace=~\"$namespace\"})",
           "refId": "A",
           "instant": false
         }
@@ -240,7 +252,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "none"
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
         },
         "overrides": []
       },
@@ -251,7 +267,7 @@
           ]
         },
         "graphMode": "area",
-        "colorMode": "value"
+        "colorMode": "none"
       },
       "targets": [
         {
@@ -259,7 +275,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "count(up{job=\"pods\", env=~\"$env\", namespace=~\"$namespace\"} == 0) or vector(0)",
+          "expr": "count(up{job!=\"cadvisor\", env=~\"$env\", namespace=~\"$namespace\"} == 0) or vector(0)",
           "refId": "A",
           "instant": false
         }

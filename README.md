@@ -34,6 +34,8 @@ One stack in `infra-dev` watches the dev, qa and prod namespaces: logs and conta
 the metrics of annotated apps. `make deploy`, then `make port-forward` (Grafana on http://localhost:8105). See
 **[Running in Kubernetes](docs/kubernetes.md)**.
 
+![Kubernetes apps dashboard](docs/images/grafana-kubernetes-apps-prod.png)
+
 ## Documentation
 
 | | |
