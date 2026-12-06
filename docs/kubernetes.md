@@ -29,6 +29,12 @@ Grafana opens on the **Kubernetes apps** dashboard (folder *Kubernetes*): pick a
 app; it shows memory and CPU, the app metrics and the logs. *Node Overview* and *Container Logs* are in the
 *Infrastructure* folder.
 
+![Kubernetes apps dashboard, every environment](images/grafana-kubernetes-apps.png)
+
+| Only prod | Logs of qa and prod |
+|---|---|
+| ![Kubernetes apps, prod](images/grafana-kubernetes-apps-prod.png) | ![Logs filtered by environment](images/grafana-kubernetes-logs.png) |
+
 ## Onboarding an app
 
 1. Serve metrics: Spring Boot `/actuator/prometheus` (add `micrometer-registry-prometheus` and expose
