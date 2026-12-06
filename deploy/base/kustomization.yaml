@@ -1,0 +1,31 @@
+# The monitoring stack in Kubernetes: Prometheus, Loki, Alloy, Grafana and Node Exporter. Without a namespace:
+# deploy/overlays/dev puts it in infra-dev. One stack per cluster watches every environment.
+# Some config files are shared with the Docker Compose stack (../../loki, ../../grafana): build with
+# `kubectl kustomize --load-restrictor LoadRestrictionsNone` (the Makefile does).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - prometheus.yaml
+  - loki.yaml
+  - alloy.yaml
+  - grafana.yaml
+  - node-exporter.yaml
+configMapGenerator:
+  - name: prometheus-config
+    files: [prometheus.yml]
+  - name: alloy-config
+    files: [config.alloy]
+  - name: loki-config
+    files: [../../loki/loki-config.yml]
+  - name: grafana-datasources
+    files:
+      - ../../grafana/provisioning/datasources/prometheus.yml
+      - ../../grafana/provisioning/datasources/loki.yml
+  - name: grafana-dashboard-providers
+    files: [dashboards.yml]
+  - name: grafana-dashboards
+    files:
+      - ../../grafana/dashboards/node-overview.json
+      - ../../grafana/dashboards/container-logs.json
+  - name: grafana-dashboards-kubernetes
+    files: [dashboards/kubernetes-apps.json]
