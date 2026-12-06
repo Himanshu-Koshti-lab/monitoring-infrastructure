@@ -5,6 +5,8 @@ This project uses [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-06
+
 ### Added
 - **Runs in Kubernetes (kind).** `make deploy` puts one stack in `infra-dev` that watches every environment: dev,
   qa and prod. Manifests in `deploy/` (Kustomize), guide in `docs/kubernetes.md`.
@@ -54,6 +56,8 @@ This project uses [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH
 - `docs/` guides for exposing metrics from Java and Node.js apps.
 - Screenshots in the README.
 
+[Unreleased]: https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Himanshu-Koshti-lab/monitoring-infrastructure/releases/tag/v1.0.0
