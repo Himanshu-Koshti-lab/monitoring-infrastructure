@@ -69,7 +69,8 @@ container metrics don't go through the pod network at all.
 Permissions: Prometheus may list pods and nodes and read `nodes/metrics`, and Alloy may list pods and read
 `pods/log`, cluster-wide and read-only. Neither gets `nodes/proxy`, exec or Secrets.
 
-Memory: about 600 Mi requested in all (Prometheus 256, Loki 128, Grafana 128, Alloy 96, Node Exporter 24 per node).
+Memory: about 600 MiB in use and 870 Mi requested, measured on kind (in use: Grafana ~300, Prometheus ~100, Loki ~100,
+Alloy ~70, Node Exporter ~10 per node). The apps' own metrics add ~5 MiB per Java pod (~18 for Red Skull).
 
 ## Troubleshooting
 
