@@ -5,6 +5,11 @@ This project uses [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
+### Changed
+- **kind runs one Node Exporter pod instead of one per node.** kind's nodes share the machine's kernel, so every pod
+  reported the same numbers. The dev overlay pins the DaemonSet to the control-plane node: ~10 MiB and 1 pod instead
+  of ~30 MiB and 3. `deploy/base` still runs one per node, for real clusters.
+
 ## [1.3.0] - 2026-12-06
 
 ### Added
