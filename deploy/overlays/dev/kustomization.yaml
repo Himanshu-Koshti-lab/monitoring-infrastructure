@@ -13,3 +13,11 @@ patches:
       - op: replace
         path: /subjects/0/namespace
         value: infra-dev
+  # kind: every node is a container on the same machine, sharing its kernel, so each Node Exporter pod would report
+  # the same CPU, memory and disk. One pod, on the control-plane node, shows the machine (~10 MiB instead of ~30).
+  # On a real cluster, leave this patch out: there each node is its own machine and needs its own pod.
+  - target: {kind: DaemonSet, name: node-exporter}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value: {node-role.kubernetes.io/control-plane: ""}
