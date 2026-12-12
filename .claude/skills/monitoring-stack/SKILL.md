@@ -103,7 +103,7 @@ Loki labels: `container`, `service`, `compose_project`, `stream`, `source` (`doc
 
 ## In Kubernetes (kind)
 
-One stack in `infra-dev` watches dev, qa and prod: `make deploy`, `make port-forward` (Grafana :8105, Prometheus
+One stack in `infra-dev` watches the dev namespaces: `make deploy`, `make port-forward` (Grafana :8105, Prometheus
 :8106), `make status` (targets), `make grafana-password`. An app opts in with the pod annotations
 `prometheus.io/scrape: "true"`, `prometheus.io/port`, `prometheus.io/path`; logs and container CPU/memory need
 nothing. The NetworkPolicy `allow-monitoring` in each namespace lets Prometheus in. Labels: `namespace`, `pod`,

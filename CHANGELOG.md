@@ -5,6 +5,11 @@ This project uses [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
+### Removed
+- **qa and prod.** kind runs only dev, so the docs, README and comments describe the stack watching `infra-dev` and
+  `product-dev`; the prod screenshot is gone. The `env` label rules still accept `qa`, `stage` and `prod` names, for
+  when an environment is added back.
+
 ### Changed
 - **kind runs one Node Exporter pod instead of one per node.** kind's nodes share the machine's kernel, so every pod
   reported the same numbers. The dev overlay pins the DaemonSet to the control-plane node: ~10 MiB and 1 pod instead

@@ -11,7 +11,7 @@
     "from": "now-1h",
     "to": "now"
   },
-  "description": "Memory, CPU, app metrics and logs of every namespace, filtered by environment (dev, qa, prod).",
+  "description": "Memory, CPU, app metrics and logs of every namespace, filtered by environment.",
   "templating": {
     "list": [
       {

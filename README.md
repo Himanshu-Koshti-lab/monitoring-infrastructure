@@ -30,18 +30,18 @@ To monitor your own app, start with **[Onboarding a new application](docs/onboar
 
 ### In Kubernetes (kind)
 
-One stack in `infra-dev` watches the dev, qa and prod namespaces: logs and container CPU/memory of every pod, and
+One stack in `infra-dev` watches the dev namespaces (`infra-dev`, `product-dev`): logs and container CPU/memory of every pod, and
 the metrics of annotated apps. `make deploy`, then `make port-forward` (Grafana on http://localhost:8105). See
 **[Running in Kubernetes](docs/kubernetes.md)**.
 
-![Kubernetes apps dashboard](docs/images/grafana-kubernetes-apps-prod.png)
+![Kubernetes apps dashboard](docs/images/grafana-kubernetes-apps.png)
 
 ## Documentation
 
 | | |
 |---|---|
 | [Getting started](docs/getting-started.md) | Start the stack, service URLs, dashboards |
-| [Kubernetes](docs/kubernetes.md) | The stack in the kind cluster: one instance for dev, qa and prod; onboarding an app with annotations |
+| [Kubernetes](docs/kubernetes.md) | The stack in the kind cluster: one instance for the dev namespaces; onboarding an app with annotations |
 | [Onboarding](docs/onboarding.md) | Connect a Java or Node.js app's metrics and logs, step by step |
 | [Connecting apps](docs/connecting-apps.md) | How Prometheus finds an app: producers, consumers, the mapping |
 | [Java](docs/java-application.md) / [Node.js](docs/node-application.md) | Expose metrics from each kind of app |

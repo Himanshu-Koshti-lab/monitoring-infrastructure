@@ -1,7 +1,7 @@
-# Prometheus in Kubernetes (kind): one instance in infra-dev watches every environment (dev, qa, prod).
+# Prometheus in Kubernetes (kind): one instance in infra-dev watches every namespace (kind runs dev only).
 # The Docker Compose stack uses prometheus/prometheus.yml instead.
 #
-# Every series gets the labels namespace, pod, app, env (dev/qa/prod) and group (infra/product), the env and
+# Every series gets the labels namespace, pod, app, env (from the namespace name) and group (infra/product), the env and
 # group taken from the namespace name <group>-<env>, so one dashboard can filter by environment.
 global:
   scrape_interval: 15s
@@ -14,7 +14,7 @@ scrape_configs:
   #   prometheus.io/port:   "8080"
   #   prometheus.io/path:   /actuator/prometheus     (default /metrics)
   # The job is the pod's app name (label app.kubernetes.io/name, else app): taskmanager, pgaas, ... The namespace's NetworkPolicy
-  # allow-monitoring lets this Prometheus in; other pods of infra-dev still can't reach qa or prod.
+  # allow-monitoring lets this Prometheus in; other pods of infra-dev still can't reach another environment.
   - job_name: pods
     kubernetes_sd_configs:
       - role: pod
