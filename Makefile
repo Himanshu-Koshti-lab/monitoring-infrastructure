@@ -1,7 +1,7 @@
 .PHONY: deploy secrets port-forward grafana-password status undeploy
 
 # Kubernetes (kind). The Docker Compose stack is run with ./monitoring.sh instead.
-# One stack per cluster, in infra-dev: it watches dev, qa and prod (docs/kubernetes.md).
+# One stack per cluster, in infra-dev: it watches the dev namespaces (docs/kubernetes.md).
 ENV ?= dev
 NS := infra-$(ENV)
 OVERLAY := deploy/overlays/$(ENV)

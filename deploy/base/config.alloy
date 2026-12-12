@@ -1,10 +1,10 @@
 // Grafana Alloy in Kubernetes (kind): one instance in infra-dev sends the logs of every pod, in every
-// namespace (dev, qa and prod), to Loki. The Docker Compose stack uses alloy/config.alloy instead.
+// namespace, to Loki. The Docker Compose stack uses alloy/config.alloy instead.
 //
 // Logs are read through the Kubernetes API (like `kubectl logs`), so one Alloy is enough for the whole
 // cluster: no DaemonSet, no host paths, and the namespaces' network policies don't matter.
 //
-// Labels: namespace, pod, container, app, env (dev/qa/prod), group (infra/product), node.
+// Labels: namespace, pod, container, app, env (from the namespace name: infra-dev → dev), group (infra/product), node.
 
 discovery.kubernetes "pods" {
   role = "pod"

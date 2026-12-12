@@ -1,7 +1,7 @@
 # Running in Kubernetes (kind)
 
 The same stack as the Docker Compose one, in the kind cluster `learn`: **one instance, in `infra-dev`**, watches
-every environment (`dev`, `qa` and `prod`, in the namespaces `infra-<env>` and `product-<env>`).
+the dev environment (the namespaces `infra-dev` and `product-dev`, the only environment in kind).
 
 ```bash
 make deploy          # namespace objects, Secret grafana-admin, then the stack; waits until it is ready
@@ -10,7 +10,7 @@ make grafana-password  # Grafana login: admin / this password (generated once, k
 make status          # pods, and every scrape target with its health
 ```
 
-`make deploy ENV=qa` stops with an error: there is only a dev overlay, because one stack per cluster is enough.
+`make deploy ENV=<other>` stops with an error: there is only a dev overlay, because one stack per cluster is enough.
 
 ## What it collects
 
@@ -21,7 +21,7 @@ make status          # pods, and every scrape target with its health
 | **Node** CPU, memory, disk | Node Exporter: one pod per node on a real cluster; on kind one pod, for the machine (below) | Nothing |
 | **App metrics** (JVM, HTTP, database pool) | Prometheus scrapes pods with the annotation `prometheus.io/scrape: "true"` | An endpoint and three annotations, below |
 
-Every series and every log line gets the labels `namespace`, `pod`, `app`, `env` (`dev`/`qa`/`prod`) and `group`
+Every series and every log line gets the labels `namespace`, `pod`, `app`, `env` (`dev`) and `group`
 (`infra`/`product`); `env` and `group` come from the namespace name. `app` is the pod label
 `app.kubernetes.io/name`, else `app`.
 
@@ -31,9 +31,7 @@ app; it shows memory and CPU, the app metrics and the logs. *Node Overview* and 
 
 ![Kubernetes apps dashboard, every environment](images/grafana-kubernetes-apps.png)
 
-| Only prod | Logs of qa and prod |
-|---|---|
-| ![Kubernetes apps, prod](images/grafana-kubernetes-apps-prod.png) | ![Logs filtered by environment](images/grafana-kubernetes-logs.png) |
+![Logs filtered by environment](images/grafana-kubernetes-logs.png)
 
 ### Node Exporter on kind
 
@@ -66,7 +64,7 @@ No scrape job to add and nothing to restart in the stack. Logs need nothing at a
 
 Each namespace only accepts connections from its own environment (`allow-same-environment`). The policy
 `allow-monitoring`, in every environment's `namespace.yaml`, adds one exception: pods labelled `app=prometheus` in
-`infra-dev` may connect. So this one Prometheus reaches qa and prod, while nothing else in dev can. Logs and
+`infra-dev` may connect. So Prometheus reaches every namespace that has the policy, and the same holds if another environment is added. Logs and
 container metrics don't go through the pod network at all.
 
 ## Layout
